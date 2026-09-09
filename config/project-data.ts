@@ -188,6 +188,60 @@ const projectConfigs: Array<{
         },
       },
     },
+
+    // Project 6: AutoBellSchedule
+    {
+      base: {
+        images: [
+          "/p6/1.png",
+        ],
+        technologies: ["Python"],
+        viewCodeUrl: "https://github.com/kholilapras/AutoBellSchedule",
+        viewLiveUrl: "https://github.com/kholilapras/AutoBellSchedule/releases",
+      },
+      translations: {
+        en: {
+          title: "Auto Bell Schedule",
+          description:
+            "AutoBellSchedule is a desktop application used to automatically manage bell schedules. Users can specify the time, day, activity name, and sound file to be played, ensuring the bell rings on time without manual operation.",
+          category: "Desktop",
+        },
+        id: {
+          title: "Auto Bell Schedule",
+          description:
+            "AutoBellSchedule merupakan aplikasi desktop yang digunakan untuk mengelola jadwal bel secara otomatis. Pengguna dapat menentukan waktu, hari, nama kegiatan, serta file suara yang akan diputar, sehingga proses pembunyian bel dapat berlangsung tepat waktu tanpa pengoperasian manual.",
+          category: "Desktop",
+        },
+      },
+    },
+
+    // Project 7: ARSIKA
+    {
+      base: {
+        images: [
+          "/p7/1.png",
+          "/p7/2.png",
+          "/p7/3.png",
+        ],
+        technologies: ["Laravel 12", "PHP", "Typescript", "React", "Inertia.JS", "Vite", "shadcn/UI", "Tailwind CSS", "MySQL"],
+        viewCodeUrl: "https://github.com/kholilapras/arsika",
+        viewLiveUrl: "https://github.com/kholilapras/arsika",
+      },
+      translations: {
+        en: {
+          title: "ARSIKA",
+          description:
+            "ARSIKA is a website-based document archive management information system developed to assist Telkom University's Quality Assurance, Planning, and Learning Development Unit in centralizing and structured quality document management. The system focuses on Strategic Plan and Management Contract management, from storing, searching, and managing target and achievement data to uploading, downloading, and printing supporting documents.",
+          category: "Web Development",
+        },
+        id: {
+          title: "ARSIKA",
+          description:
+            "ARSIKA merupakan sistem informasi pengelolaan arsip dokumen berbasis website yang dikembangkan untuk membantu Unit Satuan Penjaminan Mutu, Perencanaan, dan Pengembangan Pembelajaran Universitas Telkom dalam mengelola dokumen mutu secara terpusat dan terstruktur. Sistem ini berfokus pada pengelolaan Rencana Strategis dan Kontrak Manajemen, mulai dari penyimpanan, pencarian, pengelolaan data target dan capaian, hingga unggah, unduh, dan pencetakan dokumen pendukung.",
+          category: "Pengembangan Web",
+        },
+      },
+    },
   ]
 
 // Generate projects from configurations
