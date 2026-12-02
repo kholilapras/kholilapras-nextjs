@@ -24,7 +24,7 @@ export interface ContentData {
 
 export const content: Record<"en" | "id", ContentData> = {
   en: {
-    name: "Kholil Abdi Prasetiyo",
+    name: "Kholil Abdi Prasetiyo0",
     description:
       "I am a Software Engineering student at Telkom University with interest in software development and digital solutions. My main focus is on designing and building responsive, efficient, and user-friendly applications and systems to effectively real problems.",
     projectsTitle: "Projects",
