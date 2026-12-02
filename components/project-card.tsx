@@ -67,32 +67,27 @@ export function ProjectCard({ project }: ProjectCardProps) {
             ))}
           </div>
           <div className="flex gap-2 mt-auto">
-            {project.viewCodeUrl && (
-              <Button
-                variant="default"
-                size="sm"
-                asChild
-                className="hover:scale-105 transition-transform duration-200 border-0 bg-foreground text-background hover:bg-muted-foreground font-medium"
-              >
-                <a href={project.viewCodeUrl} target="_blank" rel="noopener noreferrer">
-                  <Github className="w-4 h-4 mr-1" />
-                  {t.buttons.viewCode}
-                </a>
-              </Button>
-            )}
-            {project.viewLiveUrl && (
-              <Button
-                variant="secondary"
-                size="sm"
-                asChild
-                className="hover:scale-105 transition-transform duration-200 border-0 bg-foreground text-background hover:bg-muted-foreground font-medium"
-              >
-                <a href={project.viewLiveUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="w-4 h-4 mr-1" />
-                  {t.buttons.viewLive}
-                </a>
-              </Button>
-            )}
+            {[
+              { label: t.buttons.viewCode, url: project.viewCodeUrl, Icon: Github },
+              { label: t.buttons.viewLive, url: project.viewLiveUrl, Icon: ExternalLink },
+            ].map(({ label, url, Icon }) => {
+              const isAvailable = Boolean(url?.trim() && url.trim() !== "#")
+              const buttonClass = "border-0 bg-foreground text-background font-medium"
+
+              return isAvailable ? (
+                <Button key={label} variant="default" size="sm" asChild className={`${buttonClass} hover:scale-105 transition-transform duration-200 hover:bg-muted-foreground`}>
+                  <a href={url} target="_blank" rel="noopener noreferrer">
+                    <Icon className="w-4 h-4 mr-1" />
+                    {label}
+                  </a>
+                </Button>
+              ) : (
+                <Button key={label} variant="secondary" size="sm" disabled aria-disabled="true" title={t.projectsTitle === "Proyek" ? "Tautan belum tersedia" : "Link unavailable"} className={`${buttonClass} opacity-50`}>
+                  <Icon className="w-4 h-4 mr-1" />
+                  {label}
+                </Button>
+              )
+            })}
           </div>
         </CardContent>
       </Card>
