@@ -1,10 +1,11 @@
 "use client"
 
 import Image from "next/image"
+import { ChevronDown } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
 
 export function Hero() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
 
   return (
     <section className="min-h-screen flex flex-col items-center justify-center px-4 text-center">
@@ -26,6 +27,13 @@ export function Hero() {
           {t.description}
         </p>
       </div>
+      <a
+        href="#projects"
+        aria-label={language === "id" ? "Lihat proyek" : "Explore projects"}
+        className="hero-project-link mt-2 inline-flex h-12 w-12 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      >
+        <ChevronDown className="h-7 w-7 animate-chevron-bob" aria-hidden="true" />
+      </a>
     </section>
   )
 }

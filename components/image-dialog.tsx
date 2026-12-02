@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
-import { ChevronLeft, ChevronRight, Download, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { useLanguage } from "@/contexts/language-context"
@@ -61,15 +61,6 @@ export function ImageDialog({ isOpen, onClose, images, initialIndex, projectTitl
     setIsLoading(true)
   }
 
-  const handleDownload = () => {
-    const link = document.createElement("a")
-    link.href = images[currentIndex]
-    link.download = `${projectTitle}-image-${currentIndex + 1}.jpg`
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }
-
   const imageCounterText = t.modal.imageCounter
     .replace("{current}", (currentIndex + 1).toString())
     .replace("{total}", images.length.toString())
@@ -112,15 +103,6 @@ export function ImageDialog({ isOpen, onClose, images, initialIndex, projectTitl
                   </Button>
                 </>
               )}
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={handleDownload}
-                className="hover:bg-muted"
-                aria-label={t.modal.downloadAlt}
-              >
-                <Download className="h-4 w-4" />
-              </Button>
               <Button
                 variant="ghost"
                 size="icon"

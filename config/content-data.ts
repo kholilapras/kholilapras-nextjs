@@ -14,7 +14,6 @@ export interface ContentData {
     viewLive: string
   }
   modal: {
-    downloadAlt: string
     closeAlt: string
     previousImage: string
     nextImage: string
@@ -40,7 +39,6 @@ export const content: Record<"en" | "id", ContentData> = {
       viewLive: "View Live",
     },
     modal: {
-      downloadAlt: "Download image",
       closeAlt: "Close modal",
       previousImage: "Previous image",
       nextImage: "Next image",
@@ -64,7 +62,6 @@ export const content: Record<"en" | "id", ContentData> = {
       viewLive: "Lihat Demo",
     },
     modal: {
-      downloadAlt: "Unduh gambar",
       closeAlt: "Tutup modal",
       previousImage: "Gambar sebelumnya",
       nextImage: "Gambar selanjutnya",
