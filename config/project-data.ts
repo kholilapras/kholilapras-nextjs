@@ -1,6 +1,7 @@
 export interface ProjectDataBase {
   images: string[]
   technologies: string[]
+  platforms?: string[]
   viewCodeUrl?: string
   viewLiveUrl?: string
 }
@@ -17,6 +18,7 @@ const projectConfigs: Array<{
   base: {
     images: string[]
     technologies: string[]
+    platforms: string[]
     viewCodeUrl?: string
     viewLiveUrl?: string
   }
@@ -48,6 +50,7 @@ const projectConfigs: Array<{
           "/p1/9.png",
         ],
         technologies: ["HTML", "CSS", "JavaScript", "PHP (Native)", "MySQL"],
+        platforms: ["web"],
         viewCodeUrl: "https://github.com/kholilapras/FnB_web",
         viewLiveUrl: "https://github.com/kholilapras/FnB_web",
       },
@@ -75,6 +78,7 @@ const projectConfigs: Array<{
           "/p2/2.png",
         ],
         technologies: ["Dart", "Flutter", "Supabase", "GetX", "Postman"],
+        platforms: ["mobile"],
         viewCodeUrl: "https://github.com/kholilapras/NoteTask",
         viewLiveUrl: "https://drive.google.com/file/d/1hO3rwgRZD-CIptZGQZT2MDiWFHY0YRUH/view?usp=sharing",
       },
@@ -117,6 +121,7 @@ const projectConfigs: Array<{
           "/p3/17.png",
         ],
         technologies: ["Laravel", "TypeScript", "React", "Inertia JS", "Tailwind CSS", "MySQL", "Vite", "Electron"],
+        platforms: ["web", "desktop"],
         viewCodeUrl: "https://github.com/kholilapras/PlainCashier",
         viewLiveUrl: "https://github.com/kholilapras/PlainCashier",
       },
@@ -144,6 +149,7 @@ const projectConfigs: Array<{
           "/p4/1.png",
         ],
         technologies: ["JavaScript (Vanilla)", "HTML", "Bootstrap"],
+        platforms: ["web"],
         viewCodeUrl: "https://github.com/kholilapras/REPAKINET",
         viewLiveUrl: "https://repakinet.vercel.app/",
       },
@@ -170,6 +176,7 @@ const projectConfigs: Array<{
           "/p5/1.png",
         ],
         technologies: ["Python"],
+        platforms: ["desktop"],
         viewCodeUrl: "https://github.com/kholilapras/NetworkSpeedLive",
         viewLiveUrl: "https://github.com/kholilapras/NetworkSpeedLive/releases",
       },
@@ -196,6 +203,7 @@ const projectConfigs: Array<{
           "/p6/1.png",
         ],
         technologies: ["Python"],
+        platforms: ["desktop"],
         viewCodeUrl: "https://github.com/kholilapras/AutoBellSchedule",
         viewLiveUrl: "https://github.com/kholilapras/AutoBellSchedule/releases",
       },
@@ -224,6 +232,7 @@ const projectConfigs: Array<{
           "/p7/3.png",
         ],
         technologies: ["Laravel 12", "PHP", "Typescript", "React", "Inertia.JS", "Vite", "shadcn/UI", "Tailwind CSS", "MySQL"],
+        platforms: ["web"],
         viewCodeUrl: "https://github.com/kholilapras/arsika",
         viewLiveUrl: "https://github.com/kholilapras/arsika",
       },
@@ -282,6 +291,7 @@ export function addProjectConfig(config: {
   base: {
     images: string[]
     technologies: string[]
+    platforms: string[]
     viewCodeUrl?: string
     viewLiveUrl?: string
   }
