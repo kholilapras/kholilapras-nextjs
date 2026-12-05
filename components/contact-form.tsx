@@ -169,11 +169,11 @@ export function ContactForm() {
           {t.contactTitle}
         </h2>
 
-        <Card className="mb-8 animate-slide-up hover:shadow-2xl transition-shadow duration-300 border-0 shadow-xl bg-card">
+        <Card className="contact-card-surface mb-8 animate-slide-up hover:shadow-2xl transition-shadow duration-300 border-0 shadow-xl bg-card">
           <CardContent className="p-8">
             {isSubmitted ? (
               <div className="text-center py-8 animate-fade-in">
-                <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="contact-success-mark w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-8 h-8 text-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
@@ -189,7 +189,7 @@ export function ContactForm() {
                 <AnimatedInput name="message" placeholder={t.contact.messagePlaceholder} rows={6} required isTextarea />
                 <Button
                   type="submit"
-                  className="w-full hover:scale-[1.02] transition-transform duration-200 bg-foreground text-background hover:bg-muted-foreground border-0 font-bold text-base py-4"
+                  className="project-card-action w-full hover:brightness-110 hover:scale-[1.02] transition-transform duration-200 border-0 font-bold text-base py-4"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? (
@@ -217,7 +217,7 @@ export function ContactForm() {
               variant="default"
               size="icon"
               asChild
-              className="hover:scale-110 hover:rotate-6 transition-all duration-200 border-0 bg-foreground text-background hover:bg-muted-foreground"
+              className="project-card-action hover:brightness-110 hover:scale-110 hover:rotate-6 transition-all duration-200 border-0"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <a

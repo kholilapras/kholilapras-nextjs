@@ -44,7 +44,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <div className="mb-3">
             <Badge
               variant="secondary"
-              className="text-xs font-medium px-3 py-1 bg-muted text-muted-foreground"
+              className="project-card-badge text-xs font-medium px-3 py-1 border-0"
             >
               {project.category}
             </Badge>
@@ -59,7 +59,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <Badge
                 key={tech}
                 variant="secondary"
-                className="text-xs hover:bg-foreground hover:text-background transition-colors duration-200 border-0 font-medium"
+                className="project-card-badge project-card-tech-badge text-xs transition-colors duration-200 border-0 font-medium"
                 style={{ animationDelay: `${index * 50}ms` }}
               >
                 {tech}
