@@ -30,7 +30,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <>
-      <Card className="overflow-hidden bg-card group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg h-full flex flex-col">
+      <Card className="project-card-surface overflow-hidden bg-card group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-0 shadow-lg h-full flex flex-col">
         <ImageCarousel
           images={project.images}
           alt={project.title}
@@ -72,10 +72,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
               { label: t.buttons.viewLive, url: project.viewLiveUrl, Icon: ExternalLink },
             ].map(({ label, url, Icon }) => {
               const isAvailable = Boolean(url?.trim() && url.trim() !== "#")
-              const buttonClass = "border-0 bg-foreground text-background font-medium"
+              const buttonClass = "project-card-action border-0 font-medium"
 
               return isAvailable ? (
-                <Button key={label} variant="default" size="sm" asChild className={`${buttonClass} hover:scale-105 transition-transform duration-200 hover:bg-muted-foreground`}>
+                <Button key={label} variant="default" size="sm" asChild className={`${buttonClass} hover:brightness-110 hover:scale-105 transition-transform duration-200`}>
                   <a href={url} target="_blank" rel="noopener noreferrer">
                     <Icon className="w-4 h-4 mr-1" />
                     {label}
