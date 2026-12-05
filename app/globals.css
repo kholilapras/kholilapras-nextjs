@@ -50,6 +50,151 @@
   }
 }
 
+:root {
+  --palette-hue: 215;
+  --project-card-gradient: linear-gradient(135deg, hsl(var(--palette-hue) 100% 96%), hsl(calc(var(--palette-hue) + 12) 82% 86%));
+  --project-card-text: hsl(222 47% 11%);
+  --project-card-muted-text: hsl(220 32% 25%);
+  --project-action-gradient: linear-gradient(135deg, hsl(var(--palette-hue) 78% 38%), hsl(calc(var(--palette-hue) + 12) 82% 29%));
+  --project-action-text: hsl(0 0% 100%);
+  --project-badge-background: hsl(var(--palette-hue) 82% 91%);
+  --project-badge-text: hsl(var(--palette-hue) 70% 23%);
+}
+
+html[data-accent="blue"] {
+  --palette-hue: 215;
+}
+
+html[data-accent="red"] {
+  --palette-hue: 4;
+}
+
+html[data-accent="green"] {
+  --palette-hue: 145;
+}
+
+html[data-accent="purple"] {
+  --palette-hue: 270;
+}
+
+html[data-accent="orange"] {
+  --palette-hue: 28;
+}
+
+html.dark {
+  --project-card-gradient: linear-gradient(135deg, hsl(var(--palette-hue) 52% 27%), hsl(calc(var(--palette-hue) + 12) 62% 14%));
+  --project-card-text: hsl(0 0% 98%);
+  --project-card-muted-text: hsl(220 18% 86%);
+  --project-action-gradient: linear-gradient(135deg, hsl(var(--palette-hue) 74% 42%), hsl(calc(var(--palette-hue) + 12) 82% 30%));
+  --project-badge-background: hsl(var(--palette-hue) 48% 27%);
+  --project-badge-text: hsl(calc(var(--palette-hue) + 8) 88% 93%);
+}
+
+.project-card-surface,
+.contact-card-surface {
+  background-image: var(--project-card-gradient);
+  color: var(--project-card-text);
+}
+
+.project-card-surface .text-foreground,
+.contact-card-surface .text-foreground {
+  color: var(--project-card-text);
+}
+
+.project-card-surface .text-muted-foreground,
+.contact-card-surface .text-muted-foreground {
+  color: var(--project-card-muted-text);
+}
+
+.project-card-action {
+  background-color: transparent;
+  background-image: var(--project-action-gradient);
+  color: var(--project-action-text);
+}
+
+.project-card-badge {
+  background-color: var(--project-badge-background);
+  color: var(--project-badge-text);
+}
+
+.project-card-tech-badge:hover {
+  filter: brightness(0.95);
+}
+
+.dark .project-card-tech-badge:hover {
+  filter: brightness(1.15);
+}
+
+.contact-card-surface .contact-input {
+  background-color: hsl(var(--background) / 0.38);
+  border: 1px solid hsl(var(--foreground) / 0.14);
+  color: var(--project-card-text);
+  backdrop-filter: blur(6px);
+}
+
+.contact-card-surface .contact-input::placeholder {
+  color: var(--project-card-muted-text);
+  opacity: 0.8;
+}
+
+.contact-card-surface .contact-input:focus {
+  background-color: hsl(var(--background) / 0.5);
+  border-color: hsl(var(--foreground) / 0.3);
+}
+
+.contact-success-mark {
+  background-image: var(--project-action-gradient);
+  color: var(--project-action-text);
+}
+
+.palette-picker-trigger:focus-visible,
+.palette-picker-option:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.palette-menu-content [role="group"] {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.palette-picker-option > span:first-child {
+  display: none;
+}
+
+.palette-picker-option[data-state="checked"] .palette-swatch {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.palette-swatch {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid hsl(var(--foreground) / 0.2);
+  border-radius: 9999px;
+}
+
+.palette-swatch-blue {
+  background: linear-gradient(135deg, hsl(215 92% 72%), hsl(227 85% 40%));
+}
+
+.palette-swatch-red {
+  background: linear-gradient(135deg, hsl(4 88% 74%), hsl(16 82% 39%));
+}
+
+.palette-swatch-green {
+  background: linear-gradient(135deg, hsl(145 72% 70%), hsl(158 80% 34%));
+}
+
+.palette-swatch-purple {
+  background: linear-gradient(135deg, hsl(270 78% 76%), hsl(282 78% 42%));
+}
+
+.palette-swatch-orange {
+  background: linear-gradient(135deg, hsl(28 95% 72%), hsl(40 88% 40%));
+}
+
 @layer base {
   * {
     @apply border-border;
