@@ -1,12 +1,20 @@
 "use client"
 
+import { useState } from "react"
 import { Moon, Sun } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { accentColors, type AccentColor, useTheme } from "@/contexts/theme-context"
 import { useLanguage } from "@/contexts/language-context"
 
 export function Header() {
+  const [paletteMenuOpen, setPaletteMenuOpen] = useState(false)
   const { theme, setTheme, accentColor, setAccentColor } = useTheme()
   const { language, setLanguage } = useLanguage()
   const paletteLabels = language === "id"
@@ -15,28 +23,41 @@ export function Header() {
 
   return (
     <header className="fixed top-4 right-4 z-50 flex flex-wrap justify-end gap-2">
-      <ToggleGroup
-        type="single"
-        value={accentColor}
-        onValueChange={(value) => {
-          if (value) setAccentColor(value as AccentColor)
-        }}
-        aria-label={language === "id" ? "Warna kartu dan tombol" : "Card and button colors"}
-        className="palette-picker rounded-md border border-border bg-background/90 p-1 shadow-sm"
-      >
-        {accentColors.map((color) => (
-          <ToggleGroupItem
-            key={color}
-            value={color}
-            aria-label={paletteLabels[color]}
-            title={paletteLabels[color]}
+      <DropdownMenu open={paletteMenuOpen} onOpenChange={setPaletteMenuOpen}>
+        <DropdownMenuTrigger asChild>
+          <Button
             variant="outline"
-            className="palette-picker-item size-7 rounded-full border-0 bg-transparent p-0 hover:bg-muted/40 data-[state=on]:bg-muted/40 data-[state=on]:ring-2 data-[state=on]:ring-ring data-[state=on]:ring-offset-1 data-[state=on]:ring-offset-background"
+            size="icon"
+            aria-label={language === "id" ? `Ubah warna: ${paletteLabels[accentColor]}` : `Change color: ${paletteLabels[accentColor]}`}
+            title={language === "id" ? `Warna: ${paletteLabels[accentColor]}` : `Color: ${paletteLabels[accentColor]}`}
+            className="palette-picker-trigger size-9 border-border bg-background/90 p-2 shadow-sm"
           >
-            <span aria-hidden="true" className={`palette-swatch palette-swatch-${color}`} />
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
+            <span aria-hidden="true" className={`palette-swatch palette-swatch-${accentColor}`} />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="palette-menu-content min-w-0 p-1">
+          <DropdownMenuRadioGroup
+            value={accentColor}
+            onValueChange={(value) => {
+              setAccentColor(value as AccentColor)
+              setPaletteMenuOpen(false)
+            }}
+          >
+            {accentColors.map((color) => (
+              <DropdownMenuRadioItem
+                key={color}
+                value={color}
+                aria-label={paletteLabels[color]}
+                textValue={paletteLabels[color]}
+                onSelect={() => setPaletteMenuOpen(false)}
+                className="palette-picker-option size-9 justify-center p-0"
+              >
+                <span aria-hidden="true" className={`palette-swatch palette-swatch-${color}`} />
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
       <Button
         variant="default"
         size="sm"

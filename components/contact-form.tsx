@@ -80,7 +80,7 @@ function AnimatedInput({
   }
 
   const baseClasses =
-    "bg-input transition-all duration-200 focus:scale-[1.02] hover:shadow-sm border-0 focus:ring-0 focus:ring-offset-0 focus:outline-none focus:shadow-lg text-base relative"
+    "contact-input bg-input transition-all duration-200 focus:scale-[1.02] hover:shadow-sm border-0 focus:ring-0 focus:ring-offset-0 focus:outline-none focus:shadow-lg text-base relative"
 
   const showAnimatedPlaceholder = !inputValue && !isFocused && currentPlaceholder
 

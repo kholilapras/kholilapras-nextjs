@@ -125,13 +125,45 @@ html.dark {
   filter: brightness(1.15);
 }
 
+.contact-card-surface .contact-input {
+  background-color: hsl(var(--background) / 0.38);
+  border: 1px solid hsl(var(--foreground) / 0.14);
+  color: var(--project-card-text);
+  backdrop-filter: blur(6px);
+}
+
+.contact-card-surface .contact-input::placeholder {
+  color: var(--project-card-muted-text);
+  opacity: 0.8;
+}
+
+.contact-card-surface .contact-input:focus {
+  background-color: hsl(var(--background) / 0.5);
+  border-color: hsl(var(--foreground) / 0.3);
+}
+
 .contact-success-mark {
   background-image: var(--project-action-gradient);
   color: var(--project-action-text);
 }
 
-.palette-picker-item:focus-visible {
-  outline: 2px solid hsl(var(--ring)) !important;
+.palette-picker-trigger:focus-visible,
+.palette-picker-option:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.palette-menu-content [role="group"] {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.palette-picker-option > span:first-child {
+  display: none;
+}
+
+.palette-picker-option[data-state="checked"] .palette-swatch {
+  outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;
 }
 
