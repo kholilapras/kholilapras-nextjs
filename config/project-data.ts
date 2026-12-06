@@ -108,17 +108,6 @@ const projectConfigs: Array<{
           "/p3/4.png",
           "/p3/5.png",
           "/p3/6.png",
-          "/p3/7.png",
-          "/p3/8.png",
-          "/p3/9.png",
-          "/p3/10.png",
-          "/p3/11.png",
-          "/p3/12.png",
-          "/p3/13.png",
-          "/p3/14.png",
-          "/p3/15.png",
-          "/p3/16.png",
-          "/p3/17.png",
         ],
         technologies: ["Laravel", "TypeScript", "React", "Inertia JS", "Tailwind CSS", "MySQL", "Vite", "Electron"],
         platforms: ["web", "desktop"],
@@ -141,7 +130,7 @@ const projectConfigs: Array<{
       },
     },
 
-    // Project 4: REPAKINET
+    // Project 4: QuotaPick
     {
       base: {
         images: [
@@ -150,20 +139,20 @@ const projectConfigs: Array<{
         ],
         technologies: ["JavaScript (Vanilla)", "HTML", "Bootstrap"],
         platforms: ["web"],
-        viewCodeUrl: "https://github.com/kholilapras/REPAKINET",
+        viewCodeUrl: "https://github.com/kholilapras/QuotaPick",
         viewLiveUrl: "https://repakinet.vercel.app/",
       },
       translations: {
         en: {
-          title: "REPAKINET",
+          title: "QuotaPick",
           description:
-            "REPAKINET is a web application that helps users choose the most efficient internet data package using the TOPSIS method (Technique for Order Preference by Similarity to Ideal Solution). Users can input package details such as data quota (GB), price (Rp), validity period (days), and an description.",
+            "QuotaPick is a web application that helps users choose the most efficient internet data package using the TOPSIS method (Technique for Order Preference by Similarity to Ideal Solution). Users can input package details such as data quota (GB), price (Rp), validity period (days), and an description.",
           category: "Web Development",
         },
         id: {
-          title: "REPAKINET",
+          title: "QuotaPick",
           description:
-            "REPAKINET adalah aplikasi web yang membantu pengguna memilih paket internet terbaik berdasarkan metode perhitungan TOPSIS (Technique for Order Preference by Similarity to Ideal Solution). Pengguna dapat memasukkan data paket seperti kuota (GB), harga (Rp), masa aktif (hari), dan keterangan.",
+            "QuotaPick adalah aplikasi web yang membantu pengguna memilih paket internet terbaik berdasarkan metode perhitungan TOPSIS (Technique for Order Preference by Similarity to Ideal Solution). Pengguna dapat memasukkan data paket seperti kuota (GB), harga (Rp), masa aktif (hari), dan keterangan.",
           category: "Pengembangan Web",
         },
       },
@@ -251,6 +240,118 @@ const projectConfigs: Array<{
         },
       },
     },
+
+
+    // Project 8: BlockBlastSmart
+    {
+      base: {
+        images: [
+          "/p8/1.png",
+          "/p8/2.png",
+        ],
+        technologies: ["Next JS", "React", "Tailwind CSS"],
+        platforms: ["web"],
+        viewCodeUrl: "https://github.com/kholilapras/BlockBlastSmart",
+        viewLiveUrl: "https://block-blast-smart.vercel.app/",
+      },
+      translations: {
+        en: {
+          title: "BlockBlastSmart",
+          description:
+            "Block Blast Smart adalah website yang membantu pengguna menemukan strategi penempatan blok secara optimal dalam permainan Block Blast. Pengguna dapat menggambar pola pada papan utama (Main Board), menentukan tiga bentuk blok (Block Board), kemudian sistem menganalisis dan memberikan rekomendasi posisi penempatan blok secara bertahap untuk menyelesaikan baris atau kolom serta memaksimalkan ruang pada papan permainan.",
+          category: "Web Development",
+        },
+        id: {
+          title: "BlockBlastSmart",
+          description:
+            "Block Blast Smart is a web-based application that helps users find optimal block placement strategies in the Block Blast game. Users can draw patterns on the main board, define three block shapes on the Block Board, and let the system analyze and recommend step-by-step block placements to clear rows or columns and maximize available space on the game board",
+          category: "Pengembangan Web",
+        },
+      },
+    },
+
+    // Project 9: 
+    {
+      base: {
+        images: [
+          "/p9/1.png",
+          "/p9/2.png",
+        ],
+        technologies: ["Dart", "Flutter", "Supabase", "GetX", "Postman"],
+        platforms: ["mobile"],
+        viewCodeUrl: "https://github.com/kholilapras/KenaliPotensi",
+        viewLiveUrl: "#",
+      },
+      translations: {
+        en: {
+          title: "Kenali Potensi",
+          description:
+            "Kenali Potensi app is designed to help users discover their potential through interest and aptitude tests. The application provides an interest and aptitude testing feature consisting of a series of questions to identify users' interests and preferences. In addition, it includes daily progress tracking, achievement statistics, a leaderboard, and activity monitoring through a streak system. Test results are presented in the form of statistics and visual charts to provide an overview of users' interest and aptitude profiles. This application is developed to support the process of self-discovery through activities and periodic evaluations.",
+          category: "Mobile App",
+        },
+        id: {
+          title: "Kenali Potensi",
+          description:
+            "Aplikasi Kenali Potensi dirancang untuk membantu pengguna mengenali potensi diri melalui tes minat dan bakat. Aplikasi menyediakan fitur tes minat bakat dengan serangkaian pertanyaan untuk mengidentifikasi kecenderungan minat pengguna. Selain itu, terdapat fitur progress harian, statistik pencapaian, papan peringkat, dan pemantauan aktivitas melalui sistem streak. Hasil tes ditampilkan dalam bentuk statistik dan visualisasi diagram untuk memberikan gambaran mengenai komposisi minat dan bakat pengguna. Aplikasi ini dikembangkan untuk mendukung proses pengenalan potensi diri melalui aktivitas dan evaluasi yang dapat dilakukan secara berkala",
+          category: "Aplikasi Mobile",
+        },
+      },
+    },
+
+    // Project 10: 
+    {
+      base: {
+        images: [
+          "/p10/1.png",
+        ],
+        technologies: ["Kotlin", "AndroidSDK", "Gradle", "JUnit", "SQLite"],
+        platforms: ["mobile"],
+        viewCodeUrl: "https://github.com/kholilapras/TimerTap",
+        viewLiveUrl: "#",
+      },
+      translations: {
+        en: {
+          title: "TimerTap",
+          description:
+            "TimerTap is an Android application developed using Kotlin, designed to automatically execute taps at a specific time set by the user. The application allows users to configure target times with millisecond precision, provides quick time-setting options (Quick Set), and displays a countdown before the tapping process begins. With its minimalist interface, TimerTap helps users perform automated and scheduled taps through Android's Accessibility Service.",
+          category: "Mobile App",
+        },
+        id: {
+          title: "TimerTap",
+          description:
+            "TimerTap adalah aplikasi Android berbasis Kotlin yang dirancang untuk menjalankan fitur automatic tap secara otomatis pada waktu yang telah ditentukan pengguna. Aplikasi ini memungkinkan pengguna mengatur target waktu secara presisi hingga milidetik, menyediakan pengaturan waktu cepat (Quick Set), serta menampilkan hitung mundur sebelum proses tap dijalankan. Dengan antarmuka minimalis, aplikasi ini membantu pengguna melakukan tap secara otomatis dan terjadwal melalui fitur Accessibility Service Android.",
+          category: "Aplikasi Mobile",
+        },
+      },
+    },
+
+    // Project 11: 
+    {
+      base: {
+        images: [
+          "/p11/1.png",
+        ],
+        technologies: ["Flutter", "Dart", "Supabase", "GetX"],
+        platforms: ["mobile"],
+        viewCodeUrl: "#",
+        viewLiveUrl: "#",
+      },
+      translations: {
+        en: {
+          title: "Kabita Mart Group ESS",
+          description:
+            "Kabita Mart Group ESS (Employee Self-Service) is an employee self-service application designed to simplify access to employee information and administrative services. The application provides features such as GPS-based attendance with real-time photo capture, work schedule information, payroll and payslip management, as well as reporting important information to supervisors.",
+          category: "Mobile App",
+        },
+        id: {
+          title: "Kabita Mart Group ESS",
+          description:
+            "Kabita Mart Group ESS (Employee Self-Service) adalah aplikasi layanan mandiri karyawan yang dirancang untuk memudahkan akses informasi dan administrasi. Aplikasi ini menyediakan fitur absensi berbasis GPS dan foto langsung, informasi jadwal kerja, manajemen gaji dan slip gaji, serta pelaporan informasi penting kepada supervisor.",
+          category: "Aplikasi Mobile",
+        },
+      },
+    },
+
   ]
 
 // Generate projects from configurations

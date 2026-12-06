@@ -12,6 +12,10 @@ const nextConfig = {
     unoptimized: true,
   },
 
+  allowedDevOrigins: [
+    '172.16.174.147',
+  ],
+
   // Enable compression
   compress: true,
 
