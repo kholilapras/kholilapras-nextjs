@@ -277,7 +277,7 @@ const projectConfigs: Array<{
           "/p9/1.png",
           "/p9/2.png",
         ],
-        technologies: ["Dart", "Flutter", "Supabase", "GetX", "Postman"],
+        technologies: ["Flutter", "Supabase", "GetX", "Postman"],
         platforms: ["mobile"],
         viewCodeUrl: "https://github.com/kholilapras/KenaliPotensi",
         viewLiveUrl: "#",
@@ -331,7 +331,7 @@ const projectConfigs: Array<{
         images: [
           "/p11/1.png",
         ],
-        technologies: ["Flutter", "Dart", "Supabase", "GetX"],
+        technologies: ["Flutter", "Golang", "Gin", "JWT", "Geolocator", "Firebase FCM", "PostgreeSQL"],
         platforms: ["mobile"],
         viewCodeUrl: "#",
         viewLiveUrl: "#",
