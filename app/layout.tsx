@@ -35,11 +35,6 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <link rel="manifest" href="/site.webmanifest" />
 
-        {/* Preload critical resources */}
-        <link rel="preload" href="/placeholder.svg?height=200&width=200&text=KAP&bg=374151&color=ffffff" as="image" />
-
-        {/* DNS prefetch for external resources */}
-        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
         <link rel="dns-prefetch" href="//api.web3forms.com" />
 
         {/* Structured Data */}
@@ -50,11 +45,9 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Kholil Abdi Prasetiyo",
-              //jobTitle: "",
               description:
                 "Experienced web developer specializing in modern UI development with React, Next.js, and TypeScript.",
               url: "https://kholilapras.vercel.app",
-              //image: "https://kholil-portfolio.vercel.app/profile.jpg",
               sameAs: ["https://github.com/kholilapras", "https://linkedin.com/in/kholilapras", "mailto:kholilapras@gmail.com"],
               knowsAbout: [
                 "Web Development",
