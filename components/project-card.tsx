@@ -93,14 +93,15 @@ export function ProjectCard({ project }: ProjectCardProps) {
       </Card>
 
       {/* Image Dialog */}
-      <ImageDialog
-        isOpen={isDialogOpen}
-        onClose={closeDialog}
-        images={project.images}
-        initialIndex={selectedImageIndex}
-        projectTitle={project.title}
-        projectUrl={project.viewLiveUrl}
-      />
+      {isDialogOpen && (
+        <ImageDialog
+          isOpen={isDialogOpen}
+          onClose={closeDialog}
+          images={project.images}
+          initialIndex={selectedImageIndex}
+          projectTitle={project.title}
+        />
+      )}
     </>
   )
 }

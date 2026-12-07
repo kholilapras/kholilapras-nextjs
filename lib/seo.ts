@@ -7,7 +7,6 @@ interface SEOConfig {
   author?: string
   url?: string
   image?: string
-  type?: string
   locale?: string
   alternateLocales?: string[]
 }
@@ -19,13 +18,13 @@ export function generateSEO({
   author = "Kholil Abdi Prasetiyo",
   url = "https://kholil-portfolio.vercel.app",
   image = "/og-image.jpg",
-  type = "website",
   locale = "en",
   alternateLocales = ["id"],
 }: SEOConfig): Metadata {
   const fullTitle = title.includes("Kholil") ? title : `${title} | Kholil Abdi Prasetiyo`
 
   return {
+    metadataBase: new URL(url),
     title: fullTitle,
     description,
     keywords: keywords.join(", "),
@@ -33,7 +32,6 @@ export function generateSEO({
     creator: author,
     publisher: author,
 
-    // Open Graph
     openGraph: {
       title: fullTitle,
       description,
@@ -48,19 +46,9 @@ export function generateSEO({
         },
       ],
       locale,
-      type: type as any,
+      type: "website",
     },
 
-    // Twitter
-    // twitter: {
-    //   card: "summary_large_image",
-    //   title: fullTitle,
-    //   description,
-    //   images: [image],
-    //   creator: "@kholil_dev",
-    // },
-
-    // Additional meta tags
     robots: {
       index: true,
       follow: true,
@@ -73,19 +61,11 @@ export function generateSEO({
       },
     },
 
-    // Verification
-    verification: {
-      google: "your-google-verification-code",
-      yandex: "your-yandex-verification-code",
-      yahoo: "your-yahoo-verification-code",
-    },
-
-    // Alternate languages
     alternates: {
       canonical: url,
       languages: {
-        en: `${url}/en`,
-        id: `${url}/id`,
+        [locale]: url,
+        ...Object.fromEntries(alternateLocales.map((alternateLocale) => [alternateLocale, `${url}/${alternateLocale}`])),
       },
     },
   }
@@ -93,10 +73,6 @@ export function generateSEO({
 
 export const defaultSEO = {
   title: "Kholil Abdi Prasetiyo - Portfolio",
-  description:
-    "Kholil Abdi Prasetiyo - Portfolio Project",
-  keywords: [
-    "Kholil Abdi Prasetiyo",
-    "Kholilapras",
-  ],
+  description: "Kholil Abdi Prasetiyo - Portfolio Project",
+  keywords: ["Kholil Abdi Prasetiyo", "Kholilapras"],
 }

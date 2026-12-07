@@ -13,18 +13,12 @@ interface ImageDialogProps {
   images: string[]
   initialIndex: number
   projectTitle: string
-  projectUrl?: string
 }
 
-export function ImageDialog({ isOpen, onClose, images, initialIndex, projectTitle, projectUrl }: ImageDialogProps) {
+export function ImageDialog({ isOpen, onClose, images, initialIndex, projectTitle }: ImageDialogProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex)
   const [isLoading, setIsLoading] = useState(true)
   const { t } = useLanguage()
-
-  useEffect(() => {
-    setCurrentIndex(initialIndex)
-    setIsLoading(true)
-  }, [initialIndex, isOpen])
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -33,18 +27,20 @@ export function ImageDialog({ isOpen, onClose, images, initialIndex, projectTitl
       switch (e.key) {
         case "ArrowLeft":
           e.preventDefault()
-          goToPrevious()
+          setCurrentIndex((index) => (index === 0 ? images.length - 1 : index - 1))
+          setIsLoading(true)
           break
         case "ArrowRight":
           e.preventDefault()
-          goToNext()
+          setCurrentIndex((index) => (index === images.length - 1 ? 0 : index + 1))
+          setIsLoading(true)
           break
       }
     }
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [isOpen, currentIndex])
+  }, [isOpen, images.length])
 
   const goToPrevious = () => {
     setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1))
